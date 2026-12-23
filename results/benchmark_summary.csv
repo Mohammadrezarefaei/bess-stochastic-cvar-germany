@@ -1,0 +1,4 @@
+terminal_soc_value_eur_per_mwh,n_weeks,operating_pnl_eur_total,operating_pnl_eur_per_week,incremental_vs_pv_only_eur_total,pnl_plus_inventory_at_50_eur_total,mean_window_end_soc_mwh,mean_final_soc_mwh,efc_total,degradation_cost_eur_total,data_basis
+0.0,16,387282.1,24205.13,39316.24,384082.1,1.0,1.0,88.566,13781.17,"synthetic (seeded simulation, not a market backtest)"
+50.0,16,387307.28,24206.7,39341.42,384107.28,1.718,1.0,88.572,13782.2,"synthetic (seeded simulation, not a market backtest)"
+100.0,16,379332.66,23708.29,31366.8,380876.96,7.925,6.93,81.571,12680.38,"synthetic (seeded simulation, not a market backtest)"

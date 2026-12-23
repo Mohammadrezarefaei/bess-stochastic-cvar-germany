@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Backtest strategy cache (regenerable)
+results/cache_*.npz
