@@ -1,0 +1,38 @@
+{
+  "period_start_utc": "2025-01-01 00:00:00+00:00",
+  "period_end_utc": "2026-01-01 00:00:00+00:00",
+  "quarter_hours_expected": 35040,
+  "series": {
+    "lambda_da": {
+      "points_in_period": 34844,
+      "missing_quarter_hours": 196,
+      "coverage_pct": 99.441,
+      "note": "step-curve omissions forward-filled; longest true gap is bounded by the hour mark"
+    },
+    "solar_actual_mw": {
+      "points_in_period": 34979,
+      "missing_quarter_hours": 61,
+      "coverage_pct": 99.826,
+      "longest_gap_quarter_hours": 2
+    },
+    "solar_forecast_mw": {
+      "points_in_period": 19741,
+      "missing_quarter_hours": 15299,
+      "coverage_pct": 56.338,
+      "note": "step curve as published; omitted points are forward-filled, so missing_quarter_hours is not a data gap"
+    },
+    "lambda_imb": {
+      "points_in_period": 35020,
+      "missing_quarter_hours": 20,
+      "coverage_pct": 99.943,
+      "note": "step-curve omissions forward-filled; longest true gap is bounded by the hour mark"
+    }
+  },
+  "pv_scaling": {
+    "national_solar_max_mw": 53176.22,
+    "scale_factor": 0.00018805398352872768,
+    "plant_peak_mw": 10.0,
+    "method": "10 MW / max national actual solar MW in period, same factor for forecast and actual"
+  },
+  "hours": 8760
+}
