@@ -1,5 +1,39 @@
 # Data sources and provenance
 
+## Real ENTSO-E dataset (data/real/monthly/, backtest year 2025)
+
+Pulled 2026-12-23 from the ENTSO-E Transparency Platform REST API
+(https://web-api.tp.entsoe.eu) in monthly chunks, quarter-hourly as
+published, cached as 48 CSV files (4 series x 12 months). Reproduce with
+`scripts/fetch_entsoe_data.py` and your own free API token in the
+`ENTSO_E_TOKEN` environment variable. ENTSO-E data is published for reuse
+with attribution to ENTSO-E; check the current Transparency Platform terms
+before redistributing.
+
+| Series | documentType | Domain | Notes |
+|---|---|---|---|
+| Day-ahead prices | A44 | DE-LU bidding zone 10Y1001A1001A82H | EUR/MWh. Documents carry hourly and quarter-hourly series; at shared timestamps the quarter-hourly price is kept. Period boundaries follow Berlin delivery days. |
+| Actual solar generation | A75, processType A16, psrType B16 | DE-LU 10Y1001A1001A82H | National MW. |
+| Day-ahead solar forecast | A69, processType A01, psrType B16 | DE-LU 10Y1001A1001A82H | National MW, step curve with night-time zeros omitted; forward-filled onto the quarter-hour grid. |
+| Imbalance prices | A85 | Germany control area 10Y1001A1001A83F | EUR/MWh, single imbalance price. |
+
+Coverage for 2025-01-01 to 2026-01-01 UTC (35,040 quarter-hours), as
+reported in `results/real_backtest_coverage.json`: day-ahead 34,844 points
+(196 step-curve omissions forward-filled), solar actual 34,979 points
+(61 isolated missing quarter-hours linearly interpolated, longest gap
+2 quarter-hours), solar forecast 19,741 published step points
+forward-filled, imbalance 35,020 points (20 omissions forward-filled).
+No long gaps exist in any series; the loader refuses to interpolate a
+solar-actual gap longer than 8 quarter-hours.
+
+PV scaling: national solar MW is scaled to a hypothetical 10 MW plant by
+10 / 53,176.22 MW (the maximum national actual solar output in 2025), the
+same factor for forecast and actual, so relative forecast error is
+preserved. This is a scaled national profile, not a measured plant: it
+smooths local cloud variability and understates plant-level forecast error.
+
+The backtest aggregates quarter-hours to hourly means (8,760 hours).
+
 ## Files
 
 ### data/raw/day_ahead_prices.csv
@@ -22,13 +56,21 @@
 - Raw source file and derivation script: not in this repository. TODO (add them).
 - Source and terms of use: TODO.
 
-## Known limitations
-- The price period (18-28 Aug 2026) and the PV day (6 Aug 2026) do not overlap, so
-  PV and prices cannot be aligned.
-- 11 days of prices and 1 day of PV are far too little to estimate a joint distribution.
-- No PV forecast: forecast errors cannot be computed.
-- No imbalance prices (reBAP): imbalance risk is still synthetic in the model.
+## Known limitations of the legacy files
+- The legacy SMARD price period (18-28 Aug 2026) and PV day (6 Aug 2026) do not
+  overlap. They are kept for provenance only; the real backtest uses the
+  ENTSO-E dataset above.
 
-## Still to acquire
-- Multi-month (ideally one year) day-ahead prices, realised PV and PV day-ahead forecast
-  for the same period, and reBAP for the same period.
+## Synthetic data used by the benchmark and scenario generator
+
+- `scenarios.generate_imbalance_scenarios` creates seeded synthetic
+  imbalance prices (AR(1) spread around the day-ahead price plus spikes).
+  These are **not** reBAP data. The real backtest instead bootstraps
+  scenarios from historical ENTSO-E imbalance spreads.
+- `scripts/run_benchmark.py` generates 16 synthetic weekly PV/price profiles
+  from a fixed seed and writes `results/benchmark_summary.csv`. Every number
+  in that file is a simulation result on synthetic data, not an empirical
+  market backtest, and must be quoted with that caveat.
+- `notebooks/legacy_colab_benchmark.ipynb` is the original Google Colab
+  notebook (Drive paths, synthetic prices). It is kept for provenance only
+  and is not reproducible as-is; use `scripts/run_benchmark.py` instead.

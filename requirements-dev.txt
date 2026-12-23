@@ -1,0 +1,2 @@
+# Optional dashboard only; core model and backtest need requirements.txt.
+streamlit>=1.37,<2
