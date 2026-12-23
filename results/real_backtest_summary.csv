@@ -1,0 +1,8 @@
+strategy,operating_pnl_eur,incremental_vs_pv_only_eur,incremental_eur_per_mw_pv,pnl_plus_inventory_at_50_eur,capture_price_eur_per_mwh,baseload_eur_per_mwh,exported_mwh,efc_total,degradation_cost_eur,mean_soc_mwh,terminal_soc_mwh,worst_week_pnl_eur,best_week_pnl_eur,negative_price_hours
+PV-only (no battery),617656.58,0.0,0.0,617656.58,44.26,89.57,13956.0,0.0,0.0,5.0,5.0,651.73,23384.4,480
+"Deterministic MPC, terminal 50 EUR/MWh",908534.04,290877.47,29087.75,908334.04,64.01,89.57,15065.1,324.38,55810.68,4.209,1.0,675.96,32739.91,480
+"Stochastic CVaR MPC, terminal 0 EUR/MWh",900395.04,282738.46,28273.85,900195.04,63.48,89.57,15055.2,322.33,55349.88,4.205,1.0,743.05,33905.56,480
+"Stochastic CVaR MPC, terminal 50 EUR/MWh",901772.34,284115.76,28411.58,901572.34,63.56,89.57,15066.5,324.63,55847.58,4.207,1.0,743.05,33905.56,480
+"Stochastic CVaR MPC, terminal 100 EUR/MWh",902845.01,285188.43,28518.84,903045.01,63.47,89.57,15127.1,332.29,57269.82,4.233,9.0,240.61,33915.44,480
+"Stochastic CVaR MPC, terminal 50, no grid charging",858923.05,241266.47,24126.65,858723.05,65.63,89.57,13706.6,233.83,40624.32,3.94,1.0,684.7,30877.81,480
+Perfect-foresight LP upper bound,1299745.33,682088.76,68208.88,1299745.33,88.71,89.57,15371.4,365.0,63846.6,4.223,5.0,1023.62,43095.08,480
